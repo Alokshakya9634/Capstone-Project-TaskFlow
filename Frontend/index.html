@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Blinkit Dark-Store Ops</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Persistent Header Bar -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-logo">⚡ TaskFlow</div>
+      <span class="badge">Blinkit Ops Eng</span>
+    </div>
+    <div class="user-nav" id="userNav">
+      <span id="userGreeting" class="user-greeting">Guest</span>
+      <button id="logoutBtn" class="btn btn-secondary btn-sm hidden">Logout</button>
+    </div>
+  </header>
+
+  <!-- Auth Modal Section -->
+  <div class="auth-modal" id="authModal">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active">Login</button>
+        <button id="tabRegister" class="tab-btn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <h2>Welcome Back</h2>
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="ops@taskflow.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <div id="authError" class="error-msg hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <h2>Create Account</h2>
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Alok Shakya" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="alok@blinkit.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="••••••••" required>
+        </div>
+        <div id="regError" class="error-msg hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Application -->
+  <main class="dashboard-container" id="dashboard">
+    <!-- Project Selector & Quick Stats -->
+    <section class="top-bar">
+      <div class="project-selector-wrapper">
+        <label for="projectSelect">Active Project:</label>
+        <select id="projectSelect" class="styled-select">
+          <option value="">Loading Projects...</option>
+        </select>
+        <button id="newProjectBtn" class="btn btn-secondary btn-sm">+ New Project</button>
+      </div>
+
+      <div class="stats-cards" id="statsContainer">
+        <div class="stat-card"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total</span></div>
+        <div class="stat-card"><span class="stat-num" id="statTodo">0</span><span class="stat-label">To-Do</span></div>
+        <div class="stat-card"><span class="stat-num" id="statInProg">0</span><span class="stat-label">In Progress</span></div>
+        <div class="stat-card"><span class="stat-num" id="statDone">0</span><span class="stat-label">Completed</span></div>
+      </div>
+    </section>
+
+    <!-- Content Split Layout -->
+    <div class="main-content-grid">
+      <!-- Left Sidebar: Task Inputs -->
+      <aside class="sidebar">
+        <!-- Persistent Sticky Standard Task Creation Form -->
+        <section class="card sticky-card">
+          <h3>Create Task</h3>
+          <form id="addTaskForm" novalidate>
+            <div class="form-group">
+              <label for="taskTitle">Task Title *</label>
+              <input type="text" id="taskTitle" placeholder="e.g. Audit dark store shelf #4" required>
+              <span id="titleError" class="error-msg hidden"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="taskDueDate">Due Date / Phrase</label>
+                <input type="text" id="taskDueDate" placeholder="e.g. next friday">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">Add Task</button>
+          </form>
+        </section>
+
+        <!-- AI Quick Add Form -->
+        <section class="card">
+          <div class="card-header">
+            <h3>✨ AI Quick-Add</h3>
+            <span class="badge badge-ai">Smart Parser</span>
+          </div>
+          <form id="quickAddForm">
+            <div class="form-group">
+              <label for="quickDesc">Plain English Description</label>
+              <textarea id="quickDesc" rows="3" placeholder="e.g. Finish dark store inventory check urgent tomorrow"></textarea>
+            </div>
+            <button type="submit" class="btn btn-ai full-width">Parse & Add Task</button>
+          </form>
+        </section>
+      </aside>
+
+      <!-- Right Main Panel: Task Management -->
+      <section class="task-management-section">
+        <div class="filter-controls">
+          <button id="sortPriorityBtn" class="btn btn-secondary">Sort by Priority (Custom Insertion Sort)</button>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search exact task title...">
+            <button id="searchBtn" class="btn btn-secondary">Binary Search</button>
+          </div>
+        </div>
+
+        <div class="task-list-container" id="taskListContainer">
+          <!-- Tasks dynamically rendered here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
